@@ -1,5 +1,9 @@
 import OMAStatements.S_mo_295656
 
+-- Credit: @Jerry1-cell, shorter proof using the general totient product identity.
+-- Adapted from @xor2k, accepted PR 47870; the remaining argument is preserved.
+-- Original source: https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/mo-295656.lean
+
 namespace OMA.S_mo_295656_Proof
 
 private lemma two_mul_totient_le_of_even {n : ℕ} (heven : Even n) :
@@ -77,48 +81,12 @@ private lemma exists_sq_of_odd_divisors_card {n : ℕ} (hn : 0 < n) (hodd : Odd 
 
 private lemma totient_sq : ∀ m : ℕ, Nat.totient (m ^ 2) = m * Nat.totient m := by
   intro m
-  induction m using Nat.strongRecOn with
-  | ind m ih =>
-    rcases Nat.eq_zero_or_pos m with rfl | hm
-    · simp
-    by_cases hm1 : m = 1
-    · subst hm1; simp
-    let p := m.minFac
-    have hp_prime : p.Prime := Nat.minFac_prime hm1
-    have hp_dvd : p ∣ m := Nat.minFac_dvd m
-    let b := padicValNat p m
-    have : Fact p.Prime := ⟨hp_prime⟩
-    have hb1 : 1 ≤ b := one_le_padicValNat_of_dvd (by omega) hp_dvd
-    have hpb_dvd : p ^ b ∣ m := pow_padicValNat_dvd
-    let r := m / p ^ b
-    have hm_eq : m = p ^ b * r := (Nat.mul_div_cancel' hpb_dvd).symm
-    have hr_pos : 0 < r := by
-      rcases Nat.eq_zero_or_pos r with hr0 | hpos
-      · rw [hr0, mul_zero] at hm_eq; omega
-      · exact hpos
-    have hcop_pr : Nat.Coprime p r := by
-      rw [hp_prime.coprime_iff_not_dvd]
-      intro hdvd
-      have hsucc : p ^ (b + 1) ∣ m := by
-        rw [hm_eq, pow_succ]
-        exact mul_dvd_mul_left (p ^ b) hdvd
-      have hle : b + 1 ≤ padicValNat p m :=
-        (padicValNat_dvd_iff_le (p := p) (a := m) (n := b + 1) (by omega)).mp hsucc
-      omega
-    have hcop : Nat.Coprime (p ^ b) r := hcop_pr.pow_left b
-    have hcop_sq : Nat.Coprime ((p ^ b) ^ 2) (r ^ 2) := (hcop.pow_left 2).pow_right 2
-    have hr_lt : r < m := by
-      have hpb_gt : 1 < p ^ b := one_lt_pow₀ hp_prime.one_lt (by omega)
-      calc r = 1 * r := (one_mul r).symm
-        _ < p ^ b * r := Nat.mul_lt_mul_of_pos_right hpb_gt hr_pos
-        _ = m := hm_eq.symm
-    have hppow : Nat.totient ((p ^ b) ^ 2) = p ^ b * Nat.totient (p ^ b) := by
-      rw [← pow_mul, mul_comm b 2, Nat.totient_prime_pow hp_prime (by omega),
-        Nat.totient_prime_pow hp_prime (by omega)]
-      have hexp : 2 * b - 1 = b + (b - 1) := by omega
-      rw [hexp, pow_add, mul_assoc]
-    rw [hm_eq, mul_pow, Nat.totient_mul hcop_sq, Nat.totient_mul hcop, hppow, ih r hr_lt]
-    ring
+  by_cases hm : m = 0
+  · simp [hm]
+  have h := Nat.totient_gcd_mul_totient_mul m m
+  rw [Nat.gcd_self, mul_assoc] at h
+  simpa [pow_two, mul_comm] using
+    Nat.eq_of_mul_eq_mul_left (Nat.totient_pos.mpr (Nat.pos_of_ne_zero hm)) h
 
 private lemma two_mul_add_one_le_prime_pow {p b : ℕ} (hp : 3 ≤ p) (hb : 1 ≤ b) :
     2 * b + 1 ≤ p ^ b ∧ (2 * b + 1 = p ^ b ↔ p = 3 ∧ b = 1) := by
