@@ -8,12 +8,12 @@ variable {n : ℕ}
 
 /-- One more zero than early slots forces at least two columns lying on two
 or more b-attached lines. The conclusion is the publisher's literal filter. -/
-theorem two_high_of_zero_deficit (L : Finset (Line n)) (b : Line n) (hb : b ∈ L)
+theorem two_high_of_excess_zeros (L : Finset (Line n)) (b : Line n) (hb : b ∈ L)
     (large : n ≤ 2*b.card)
     (lin : ∀ f ∈ L, ∀ g ∈ L, f ≠ g → (f ∩ g).card ≤ 1)
-    (cap : (zeros L b).card =
+    (cap :
       2*(b.filter fun x => (incident (LU L b) x).card = 0).card +
-      (b.filter fun x => (incident (LU L b) x).card = 1).card + 1) :
+      (b.filter fun x => (incident (LU L b) x).card = 1).card < (zeros L b).card) :
     2 ≤ ((outside b).filter fun y =>
       2 ≤ ((LU L b).filter fun a => y ∈ a ∧ (a ∩ b).Nonempty).card).card := by
   classical
@@ -65,6 +65,16 @@ theorem two_high_of_zero_deficit (L : Finset (Line n)) (b : Line n) (hb : b ∈ 
   change (outside b).card + b.card = _ at hsum
   simp only [card_univ,Fintype.card_fin] at hsum
   omega
+
+theorem two_high_of_zero_deficit (L : Finset (Line n)) (b : Line n) (hb : b ∈ L)
+    (large : n ≤ 2*b.card)
+    (lin : ∀ f ∈ L, ∀ g ∈ L, f ≠ g → (f ∩ g).card ≤ 1)
+    (cap : (zeros L b).card =
+      2*(b.filter fun x => (incident (LU L b) x).card = 0).card +
+      (b.filter fun x => (incident (LU L b) x).card = 1).card + 1) :
+    2 ≤ ((outside b).filter fun y =>
+      2 ≤ ((LU L b).filter fun a => y ∈ a ∧ (a ∩ b).Nonempty).card).card := by
+  apply two_high_of_excess_zeros L b hb large lin; omega
 
 end JerryE19.ExceptionalH2
 

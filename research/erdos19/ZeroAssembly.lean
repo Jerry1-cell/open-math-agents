@@ -12,7 +12,7 @@ variable {n : ℕ}
 abbrev typedCross (L : Finset (Line n)) (b : Line n) : Finset (↥b × ↥(outside b)) :=
   univ.filter fun q => ({q.1.val,q.2.val} : Line n) ∈ L
 
-private theorem typed_count (L : Finset (Line n)) (b : Line n)
+theorem typed_count (L : Finset (Line n)) (b : Line n)
     (P : Fin n × Fin n → Prop) [DecidablePred P] :
     ((typedCross L b).filter fun q => P (q.1.val,q.2.val)).card =
       ((cross L b).filter P).card := by
@@ -28,7 +28,7 @@ private theorem typed_count (L : Finset (Line n)) (b : Line n)
     obtain ⟨hx,hy⟩ := mem_product.mp hm
     exact ⟨(⟨x,hx⟩,⟨y,hy⟩),mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _,hl⟩,hp⟩,rfl⟩
 
-private theorem raw_row_bound (L : Finset (Line n)) (b : Line n)
+theorem raw_row_bound (L : Finset (Line n)) (b : Line n)
     (lin : ∀ f ∈ L, ∀ g ∈ L, f ≠ g → (f ∩ g).card ≤ 1)
     (x : Fin n) (hx : x ∈ b) (db : (incident (LU L b) x).card ≤ 2) :
     ((cross L b).filter fun q => q.1=x).card + (incident (LU L b) x).card ≤ (outside b).card := by
@@ -74,7 +74,7 @@ private theorem raw_row_bound (L : Finset (Line n)) (b : Line n)
   have := card_le_card exclude
   omega
 
-private theorem subtype_filter_card (F : Line n) (P : Fin n → Prop) [DecidablePred P] :
+theorem subtype_filter_card (F : Line n) (P : Fin n → Prop) [DecidablePred P] :
     (univ.filter fun x : ↥F => P x.val).card = (F.filter P).card := by
   apply card_bij (fun x _ => x.val)
   · exact fun x h => mem_filter.mpr ⟨x.property,(mem_filter.mp h).2⟩
@@ -83,7 +83,7 @@ private theorem subtype_filter_card (F : Line n) (P : Fin n → Prop) [Decidable
     obtain ⟨hx,hp⟩ := mem_filter.mp h
     exact ⟨⟨x,hx⟩,mem_filter.mpr ⟨mem_univ _,hp⟩,rfl⟩
 
-private theorem residual_degree (L : Finset (Line n)) (b : Line n)
+theorem residual_degree (L : Finset (Line n)) (b : Line n)
     (lin : ∀ f ∈ L, ∀ g ∈ L, f ≠ g → (f ∩ g).card ≤ 1)
     (F : Finset (Line n)) (sub : F ⊆ LU L b) (y : Fin n) (hy : y ∈ outside b)
     (hu : 1 ≤ (outside b).card) : (incident F y).card + 1 ≤ (outside b).card := by
@@ -125,7 +125,7 @@ def EquitableOn (L : Finset (Line n)) (b : Line n) (D : ℕ) : Prop :=
         let m := (F.filter fun q => c q=i).card
         F.card/D ≤ m ∧ m ≤ F.card/D+1
 
-private theorem forb_le_inc (F : Finset (Line n)) {k} (c : ↥F → Fin k) (x : Fin n) :
+theorem forb_le_inc (F : Finset (Line n)) {k} (c : ↥F → Fin k) (x : Fin n) :
     (forbidden F c x).card ≤ (incident F x).card := by
   refine card_image_le.trans ?_
   apply card_le_card_of_injOn Subtype.val

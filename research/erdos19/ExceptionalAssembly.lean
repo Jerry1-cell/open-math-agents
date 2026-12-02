@@ -157,7 +157,7 @@ def VertexEquitable (n D : ℕ) : Prop :=
 def outEnd {L : Finset (Line n)} {b : Line n} (e : ↥(cross L b)) : ↥(outside b) :=
   ⟨e.val.2,(mem_product.mp (mem_filter.mp e.property).1).2⟩
 
-private theorem fiber_count (L : Finset (Line n)) (b : Line n) (y : ↥(outside b))
+theorem fiber_count (L : Finset (Line n)) (b : Line n) (y : ↥(outside b))
     (P : Fin n × Fin n → Prop) [DecidablePred P] :
     (univ.filter (fun a : E19Rank.Fiber (@outEnd n L b) y => P a.val.val)).card =
       ((cross L b).filter (fun q => q.2 = y.val ∧ P q)).card := by
@@ -172,7 +172,7 @@ private theorem fiber_count (L : Finset (Line n)) (b : Line n) (y : ↥(outside 
     let t : E19Rank.Fiber (@outEnd n L b) y := ⟨a,Subtype.ext hy⟩
     exact ⟨t,mem_filter.mpr ⟨mem_univ _,hp⟩,rfl⟩
 
-private theorem fiber_subcount (L : Finset (Line n)) (b : Line n) (y : ↥(outside b))
+theorem fiber_subcount (L : Finset (Line n)) (b : Line n) (y : ↥(outside b))
     (H : Finset (Fin n × Fin n)) (hs : H ⊆ cross L b) :
     (univ.filter (fun a : E19Rank.Fiber (@outEnd n L b) y => a.val.val ∈ H)).card =
       (H.filter (fun q => q.2 = y.val)).card := by
