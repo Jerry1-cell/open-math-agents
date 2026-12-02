@@ -1,0 +1,9 @@
+# A forced critical pair at deficit one
+
+Let C = 2|B₀| + |B₁| and |T| = C + 1. Choose w in W and p in T outside W. Each of the u−1 unattached lines through w has a nonempty tail among the other u−1 outside points. Linearity makes these tails disjoint. Each tail is therefore a singleton, so every other outside point lies on an ordinary pair-line with w. This also forces d(w) = 0. The saturation argument is checked as JerryE19.critical_pairs.
+
+Reserve {w,p} with the large line. Pair the remaining critical vertices internally when their number is even. If it is odd, adjoin one unused noncritical vertex before pairing. Each resulting pair contains a critical vertex and is a line. JerryE19.internal_pairing checks the even partition. An actual B₂ row supplies at least four noncritical vertices because its two attached traces are disjoint, each of size at least two. This leaves a spare partner even after reserving two disjoint critical-to-noncritical pairs.
+
+If d(p) = 1, erasing the reserved line leaves at most u−2 LU lines at p, giving a bonus of at least one. If d(p) = 0, noncriticality already bounds its LU incidence by u−2. Erasing the line gives a bonus of at least two. In both cases d(p) + bonus(p) ≥ 2. This arithmetic is checked as JerryE19.gain_at_partner. The needy set T minus {p} has size C and contains w, which sees every B₁ row. Hence the exception to JerryE19.equality_early_edges cannot occur. With two disjoint gains the capacity is strictly greater than the number of needy vertices. This construction chooses the reservation before coloring LU.
+
+Run critical_deficit_one.py for a k = u = 10 example with 112 lines. The script checks the queued H2 hypotheses, failure of the older criteria, the proper LU coloring, and each cross-edge list budget under one or two gains. The full deficit-one incidence argument remains on paper. The Lean file checks the three ingredients named above.
