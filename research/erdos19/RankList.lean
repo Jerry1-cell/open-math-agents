@@ -9,7 +9,7 @@ variable {E X Y : Type*}
 def Prefers (left : E → X) (right : E → Y) (rowRank colRank : E → ℕ) (e f : E) : Prop :=
   (left e = left f ∧ rowRank f < rowRank e) ∨ (right e = right f ∧ colRank f < colRank e)
 
--- The antitone acceptance operators follow OMA.StableExistence in
+-- The antitone acceptance operators follow @harshshah1618's OMA.StableExistence in
 -- proofs/LennonPittel.lennon_pittel_conjecture.R1.H1.lean; both operators
 -- are restricted to the eligible edges, so the kernel may be partial.
 private def accept (S : Finset E) {V : Type*} (side : E → V) (rank : E → ℕ)
